@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us | WaveGrid &amp; AERIS — Student-Led Flood Response Engineering</title>
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Custom Design Tokens & Utility Classes -->
+  <!-- Custom Design Tokens & Blueprint Grid -->
   <style>
     :root {
       --color-navy-deep: #0B192C;
@@ -33,6 +33,10 @@
       color: var(--color-slate-ink);
     }
 
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
     .font-mono-tech {
       font-family: 'JetBrains Mono', monospace;
     }
@@ -45,7 +49,7 @@
       background-size: 32px 32px;
     }
 
-    /* Smooth Card Filtering Transitions */
+    /* Smooth Card Hover Transitions */
     .team-card {
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
@@ -58,7 +62,7 @@
 <body class="antialiased selection:bg-sky-500/20 selection:text-sky-900">
 
   <!-- =====================================================================
-       1. STICKY TOP NAVIGATION BAR
+       1. STICKY TOP NAVIGATION BAR & MOBILE DRAWER MENU
        ===================================================================== -->
   <header id="navbar" class="sticky top-0 z-50 w-full bg-[#0B192C]/95 backdrop-blur-md border-b border-slate-800/80 transition-shadow duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -74,7 +78,7 @@
             </svg>
           </div>
           <div class="flex flex-col">
-            <span class="font-extrabold text-lg tracking-tight text-white leading-none">
+            <span class="font-heading font-extrabold text-lg tracking-tight text-white leading-none">
               WAVE<span class="text-[#0EA5E9]">GRID</span>
             </span>
             <span class="font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-amber-400 mt-1">
@@ -84,27 +88,27 @@
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center space-x-7">
-          <a href="index.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Home</a>
-          <a href="about.html" aria-current="page" class="text-sm font-semibold text-white border-b-2 border-[#0EA5E9] py-1">About Us</a>
-          <a href="index.html#overview-details" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Overview &amp; Deployment</a>
-          <a href="index.html#pavement-design" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Pavement System Design</a>
-          <a href="#contact-footer" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Contact</a>
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center space-x-6">
+          <a href="index.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap">Home</a>
+          <a href="about.html" aria-current="page" class="text-sm font-semibold text-white border-b-2 border-[#0EA5E9] py-1 whitespace-nowrap">About Us</a>
+          <a href="overview.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap">Overview &amp; Deployment Plan</a>
+          <a href="pavement.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap">Pavement System Design</a>
+          <a href="contact.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap">Contact &amp; Outreach</a>
         </nav>
 
         <!-- Desktop CTA Button -->
-        <div class="hidden lg:flex items-center gap-3">
-          <a href="#support-mission" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition-all hover:scale-[1.02]">
+        <div class="hidden xl:flex items-center gap-3 shrink-0">
+          <a href="contact.html#support" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] hover:from-amber-400 hover:to-orange-500 text-slate-950 font-heading font-bold text-sm shadow-lg shadow-amber-500/20 transition-all hover:scale-[1.02] whitespace-nowrap">
             Support Our Mission
           </a>
         </div>
 
-        <!-- Mobile / Tablet Menu Toggle Button -->
-        <div class="lg:hidden flex items-center gap-3">
-          <a href="#support-mission" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-[#F59E0B] text-slate-950 font-bold text-xs">
+        <!-- Mobile / Tablet / Laptop Menu Toggle Button -->
+        <div class="xl:hidden flex items-center gap-3">
+          <a href="contact.html#support" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-[#F59E0B] text-slate-950 font-heading font-bold text-xs">
             Support Our Mission
           </a>
-          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] transition-colors">
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] transition-colors cursor-pointer">
             <svg id="icon-open" class="h-6 w-6 block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -118,14 +122,14 @@
     </div>
 
     <!-- Responsive Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-[#0F233C] border-b border-slate-800 px-4 pt-3 pb-6 space-y-1.5 shadow-2xl">
+    <div id="mobile-menu" class="hidden xl:hidden bg-[#0F233C] border-b border-slate-800 px-4 pt-3 pb-6 space-y-1.5 shadow-2xl">
       <a href="index.html" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:text-white hover:bg-slate-800/50 transition-colors">Home</a>
       <a href="about.html" aria-current="page" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-white bg-slate-800/70 border-l-4 border-[#0EA5E9]">About Us</a>
-      <a href="index.html#overview-details" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:text-white hover:bg-slate-800/50 transition-colors">Overview &amp; Deployment</a>
-      <a href="index.html#pavement-design" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:text-white hover:bg-slate-800/50 transition-colors">Pavement System Design</a>
-      <a href="#contact-footer" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:text-white hover:bg-slate-800/50 transition-colors">Contact</a>
+      <a href="overview.html" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:text-white hover:bg-slate-800/50 transition-colors">Overview &amp; Deployment Plan</a>
+      <a href="pavement.html" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:text-white hover:bg-slate-800/50 transition-colors">Pavement System Design</a>
+      <a href="contact.html" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:text-white hover:bg-slate-800/50 transition-colors">Contact &amp; Outreach</a>
       <div class="pt-3 border-t border-slate-700/80">
-        <a href="#support-mission" class="mobile-link block w-full text-center px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] text-slate-950 font-bold text-base shadow-md">
+        <a href="contact.html#support" class="mobile-link block w-full text-center px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] text-slate-950 font-heading font-bold text-base shadow-md">
           Support Our Mission
         </a>
       </div>
@@ -134,26 +138,24 @@
 
   <main>
     <!-- =====================================================================
-         2. HERO / PAGE HEADER SECTION
+         2. HERO / ABOUT US HEADER SECTION (Exact Transcript Text)
          ===================================================================== -->
     <section class="relative overflow-hidden bg-[#0B192C] text-white blueprint-grid pt-16 pb-20 lg:pt-24 lg:pb-24 border-b border-slate-800">
-      <!-- Ambient Glows -->
       <div class="absolute -top-28 -left-28 w-96 h-96 rounded-full bg-[#0EA5E9]/15 blur-3xl pointer-events-none"></div>
       <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-[#F59E0B]/10 blur-3xl pointer-events-none"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="max-w-4xl">
-          <!-- Breadcrumb / Technical Tag -->
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#0F233C] border border-sky-500/30 text-sky-300 text-xs font-mono-tech uppercase tracking-wider mb-6">
             <span class="w-2 h-2 rounded-full bg-[#0EA5E9]"></span>
-            <span>WaveGrid Organization &amp; Roster</span>
+            <span>WaveGrid &amp; AERIS</span>
           </div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-4">
+          <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-4">
             About Us
           </h1>
 
-          <p class="text-xl sm:text-2xl font-semibold text-[#0EA5E9] leading-snug mb-6">
+          <p class="font-heading text-xl sm:text-2xl font-bold text-[#0EA5E9] leading-snug mb-6">
             How WaveGrid started, and how the idea for AERIS came to life.
           </p>
 
@@ -161,7 +163,7 @@
             WaveGrid is a student-led team working on Aeris, a design idea for improving flood response and helping people during natural disasters. This website shares our story, research, design process, and what we’re working toward next.
           </p>
 
-          <!-- Quick Jump Pills -->
+          <!-- Section Quick Navigation Pills -->
           <div class="mt-9 flex flex-wrap items-center gap-3">
             <a href="#founder-story" class="px-4 py-2.5 rounded-xl bg-[#0F233C] hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-semibold text-white transition-colors">
               01. Founder Story
@@ -170,7 +172,7 @@
               02. Meet the Team (12 Members)
             </a>
             <a href="#team-management" class="px-4 py-2.5 rounded-xl bg-[#0F233C] hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-semibold text-white transition-colors">
-              03. Management &amp; Responsibilities
+              03. Team Management and Responsibilities
             </a>
           </div>
         </div>
@@ -178,26 +180,25 @@
     </section>
 
     <!-- =====================================================================
-         3. FOUNDER STORY SECTION (Exact Transcript Text & Pull Quote)
+         3. FOUNDER STORY SECTION (Exact Transcript Wording & Pull Quote)
          ===================================================================== -->
     <section id="founder-story" class="py-20 lg:py-28 bg-white border-b border-slate-200/80">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="rounded-3xl bg-[#F8FAFC] border border-slate-200 p-8 sm:p-12 lg:p-14 shadow-sm relative overflow-hidden">
-          <!-- Subtle Corner Accent -->
-          <div class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-sky-500/10 to-transparent pointer-events-none"></div>
+          <div class="absolute top-0 right-0 w-44 h-44 bg-gradient-to-bl from-sky-500/10 to-transparent pointer-events-none"></div>
 
           <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-200">
             <div>
               <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#0284C7]">
-                Origin &amp; Motivation
+                Origin &amp; Inspiration
               </span>
-              <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">
+              <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">
                 Founder Story
               </h2>
             </div>
             <div class="flex items-center gap-3 px-4 py-2 rounded-2xl bg-white border border-slate-200 shadow-xs">
-              <div class="w-9 h-9 rounded-xl bg-[#0B192C] text-[#0EA5E9] font-bold text-xs flex items-center justify-center">
+              <div class="w-9 h-9 rounded-xl bg-[#0B192C] text-amber-400 font-heading font-bold text-xs flex items-center justify-center">
                 AP
               </div>
               <div>
@@ -207,7 +208,6 @@
             </div>
           </div>
 
-          <!-- Narrative Paragraphs (Exact Wording) -->
           <div class="space-y-6 text-base sm:text-lg text-slate-700 leading-relaxed">
             <p>
               This design started as a random thought, but like most people, I ignored it. I thought, “Someone else has probably already thought of this.”
@@ -217,16 +217,15 @@
               Sometime later, however, I came across a clip of Barack Obama’s Super Tuesday speech in 2008 on Instagram. In it, he says,
             </p>
 
-            <!-- Refined Editorial Pull-Quote Block -->
             <blockquote class="my-8 rounded-2xl bg-[#0B192C] text-white p-7 sm:p-9 border-l-4 border-[#F59E0B] shadow-xl relative">
               <svg class="w-8 h-8 text-[#F59E0B]/40 mb-3" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
               </svg>
-              <p class="text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug">
+              <p class="font-heading text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug">
                 “Change will not come if we wait for some other person or some other time. We are the ones we’ve been waiting for. We are the change we seek.”
               </p>
               <footer class="mt-4 font-mono-tech text-xs uppercase tracking-wider text-amber-400">
-                — Barack Obama, Super Tuesday Speech (2008)
+                — Barack Obama, Super Tuesday speech in 2008
               </footer>
             </blockquote>
 
@@ -245,23 +244,23 @@
     <section id="meet-the-team" class="py-20 lg:py-28 bg-[#F8FAFC] border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <!-- Section Header & Filter Controls -->
+        <!-- Section Header & Filter Pills -->
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
             <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#0284C7]">
-              Student Roster // 12 Contributors
+              Roster // 12 Team Members
             </span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-2">
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-2">
               Meet the Team
             </h2>
             <p class="mt-2 text-base text-slate-600 max-w-2xl">
-              Bringing together students across leadership, design and development, research, budgeting, and community outreach.
+              Student leaders, engineers, researchers, budget planners, and outreach coordinators building WaveGrid and AERIS.
             </p>
           </div>
 
-          <!-- Department Filter Pills -->
+          <!-- Department Filter Controls -->
           <div role="group" aria-label="Filter team members by department" class="flex flex-wrap items-center gap-2">
-            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#0B192C] text-white shadow-sm transition-all cursor-pointer">
+            <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#0B192C] text-white shadow-sm transition-all cursor-pointer">
               All <span class="ml-1 opacity-75 font-mono-tech">(12)</span>
             </button>
             <button type="button" data-filter="leadership" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-[#0EA5E9] transition-all cursor-pointer">
@@ -279,25 +278,25 @@
           </div>
         </div>
 
-        <!-- 12-Member Structured Directory Grid -->
+        <!-- 12 Team Member Cards -->
         <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
 
           <!-- 1. Adhirit Panda -->
           <article data-category="leadership" class="team-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-[#F59E0B] flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-[#0B192C] text-amber-400 font-extrabold text-sm flex items-center justify-center tracking-wider">
+                <div class="w-12 h-12 rounded-2xl bg-[#0B192C] text-amber-400 font-heading font-extrabold text-sm flex items-center justify-center tracking-wider">
                   AP
                 </div>
                 <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-amber-50 text-[#EA580C] border border-amber-200/80">
                   Leadership
                 </span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 leading-snug">Adhirit Panda</h3>
+              <h3 class="font-heading text-lg font-bold text-slate-900 leading-snug">Adhirit Panda</h3>
               <p class="text-sm font-medium text-slate-600 mt-1">Founder &amp; Team Leader</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 font-mono-tech text-[11px] text-slate-400">
-              ROLE // 01
+              MEMBER // 01
             </div>
           </article>
 
@@ -305,18 +304,18 @@
           <article data-category="leadership" class="team-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-[#F59E0B] flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-[#0B192C] text-amber-400 font-extrabold text-sm flex items-center justify-center tracking-wider">
+                <div class="w-12 h-12 rounded-2xl bg-[#0B192C] text-amber-400 font-heading font-extrabold text-sm flex items-center justify-center tracking-wider">
                   KK
                 </div>
                 <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-amber-50 text-[#EA580C] border border-amber-200/80">
                   Leadership
                 </span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 leading-snug">Kavinsidarth P. Karthikeyan</h3>
+              <h3 class="font-heading text-lg font-bold text-slate-900 leading-snug">Kavinsidarth P. Karthikeyan</h3>
               <p class="text-sm font-medium text-slate-600 mt-1">Assistant Manager</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 font-mono-tech text-[11px] text-slate-400">
-              ROLE // 02
+              MEMBER // 02
             </div>
           </article>
 
@@ -324,18 +323,18 @@
           <article data-category="leadership design-dev" class="team-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-[#0EA5E9] flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-[#0F233C] text-[#0EA5E9] font-extrabold text-sm flex items-center justify-center tracking-wider">
+                <div class="w-12 h-12 rounded-2xl bg-[#0F233C] text-[#0EA5E9] font-heading font-extrabold text-sm flex items-center justify-center tracking-wider">
                   HS
                 </div>
                 <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-sky-50 text-[#0284C7] border border-sky-200/80">
                   Design &amp; Dev
                 </span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 leading-snug">Harihar Suresh</h3>
+              <h3 class="font-heading text-lg font-bold text-slate-900 leading-snug">Harihar Suresh</h3>
               <p class="text-sm font-medium text-slate-600 mt-1">Design and Development Lead</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 font-mono-tech text-[11px] text-slate-400">
-              ROLE // 03
+              MEMBER // 03
             </div>
           </article>
 
@@ -343,18 +342,18 @@
           <article data-category="leadership research-budget" class="team-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-[#0EA5E9] flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-[#0F233C] text-[#0EA5E9] font-extrabold text-sm flex items-center justify-center tracking-wider">
+                <div class="w-12 h-12 rounded-2xl bg-[#0F233C] text-[#0EA5E9] font-heading font-extrabold text-sm flex items-center justify-center tracking-wider">
                   MC
                 </div>
                 <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80">
                   Research &amp; Budget
                 </span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 leading-snug">Mongkol Chhunchou</h3>
+              <h3 class="font-heading text-lg font-bold text-slate-900 leading-snug">Mongkol Chhunchou</h3>
               <p class="text-sm font-medium text-slate-600 mt-1">Co-founder and Material and Budget Lead</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 font-mono-tech text-[11px] text-slate-400">
-              ROLE // 04
+              MEMBER // 04
             </div>
           </article>
 
@@ -362,18 +361,18 @@
           <article data-category="leadership research-budget" class="team-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-[#0EA5E9] flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-[#0F233C] text-[#0EA5E9] font-extrabold text-sm flex items-center justify-center tracking-wider">
+                <div class="w-12 h-12 rounded-2xl bg-[#0F233C] text-[#0EA5E9] font-heading font-extrabold text-sm flex items-center justify-center tracking-wider">
                   AA
                 </div>
                 <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80">
                   Research &amp; Budget
                 </span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 leading-snug">Ariyan Aniyarath</h3>
+              <h3 class="font-heading text-lg font-bold text-slate-900 leading-snug">Ariyan Aniyarath</h3>
               <p class="text-sm font-medium text-slate-600 mt-1">Co-founder and Research Lead</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 font-mono-tech text-[11px] text-slate-400">
-              ROLE // 05
+              MEMBER // 05
             </div>
           </article>
 
@@ -381,18 +380,18 @@
           <article data-category="leadership media-outreach" class="team-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-[#0EA5E9] flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-[#0F233C] text-[#0EA5E9] font-extrabold text-sm flex items-center justify-center tracking-wider">
+                <div class="w-12 h-12 rounded-2xl bg-[#0F233C] text-[#0EA5E9] font-heading font-extrabold text-sm flex items-center justify-center tracking-wider">
                   AG
                 </div>
                 <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200/80">
                   Media &amp; Outreach
                 </span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 leading-snug">Anshima Gandhi</h3>
+              <h3 class="font-heading text-lg font-bold text-slate-900 leading-snug">Anshima Gandhi</h3>
               <p class="text-sm font-medium text-slate-600 mt-1">Media and Outreach Lead</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 font-mono-tech text-[11px] text-slate-400">
-              ROLE // 06
+              MEMBER // 06
             </div>
           </article>
 
@@ -400,18 +399,18 @@
           <article data-category="design-dev" class="team-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-[#0EA5E9] flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-800 font-extrabold text-sm flex items-center justify-center tracking-wider">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-800 font-heading font-extrabold text-sm flex items-center justify-center tracking-wider">
                   JS
                 </div>
                 <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-sky-50 text-[#0284C7] border border-sky-200/80">
                   Design &amp; Dev
                 </span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 leading-snug">Johnathon Sawyer</h3>
+              <h3 class="font-heading text-lg font-bold text-slate-900 leading-snug">Johnathon Sawyer</h3>
               <p class="text-sm font-medium text-slate-600 mt-1">Design and Development Team</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 font-mono-tech text-[11px] text-slate-400">
-              ROLE // 07
+              MEMBER // 07
             </div>
           </article>
 
@@ -419,18 +418,18 @@
           <article data-category="design-dev" class="team-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-[#0EA5E9] flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-800 font-extrabold text-sm flex items-center justify-center tracking-wider">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-800 font-heading font-extrabold text-sm flex items-center justify-center tracking-wider">
                   NZ
                 </div>
                 <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-sky-50 text-[#0284C7] border border-sky-200/80">
                   Design &amp; Dev
                 </span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 leading-snug">Neil Zhu</h3>
+              <h3 class="font-heading text-lg font-bold text-slate-900 leading-snug">Neil Zhu</h3>
               <p class="text-sm font-medium text-slate-600 mt-1">Design and Development Team</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 font-mono-tech text-[11px] text-slate-400">
-              ROLE // 08
+              MEMBER // 08
             </div>
           </article>
 
@@ -438,18 +437,18 @@
           <article data-category="media-outreach" class="team-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-[#0EA5E9] flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-800 font-extrabold text-sm flex items-center justify-center tracking-wider">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-800 font-heading font-extrabold text-sm flex items-center justify-center tracking-wider">
                   EL
                 </div>
                 <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200/80">
                   Media &amp; Outreach
                 </span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 leading-snug">Elizabeth Lopes</h3>
+              <h3 class="font-heading text-lg font-bold text-slate-900 leading-snug">Elizabeth Lopes</h3>
               <p class="text-sm font-medium text-slate-600 mt-1">Media and Outreach Team</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 font-mono-tech text-[11px] text-slate-400">
-              ROLE // 09
+              MEMBER // 09
             </div>
           </article>
 
@@ -457,18 +456,18 @@
           <article data-category="media-outreach" class="team-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-[#0EA5E9] flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-800 font-extrabold text-sm flex items-center justify-center tracking-wider">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-800 font-heading font-extrabold text-sm flex items-center justify-center tracking-wider">
                   HG
                 </div>
                 <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200/80">
                   Media &amp; Outreach
                 </span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 leading-snug">Harshita Gorremuchu</h3>
+              <h3 class="font-heading text-lg font-bold text-slate-900 leading-snug">Harshita Gorremuchu</h3>
               <p class="text-sm font-medium text-slate-600 mt-1">Media and Outreach Team</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 font-mono-tech text-[11px] text-slate-400">
-              ROLE // 10
+              MEMBER // 10
             </div>
           </article>
 
@@ -476,18 +475,18 @@
           <article data-category="leadership media-outreach" class="team-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-[#0EA5E9] flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-[#0F233C] text-[#0EA5E9] font-extrabold text-sm flex items-center justify-center tracking-wider">
+                <div class="w-12 h-12 rounded-2xl bg-[#0F233C] text-[#0EA5E9] font-heading font-extrabold text-sm flex items-center justify-center tracking-wider">
                   AN
                 </div>
                 <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200/80">
                   Media &amp; Outreach
                 </span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 leading-snug">Adwita Nambiar</h3>
+              <h3 class="font-heading text-lg font-bold text-slate-900 leading-snug">Adwita Nambiar</h3>
               <p class="text-sm font-medium text-slate-600 mt-1">Head of Outreach and Community Outreach Coordinator</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 font-mono-tech text-[11px] text-slate-400">
-              ROLE // 11
+              MEMBER // 11
             </div>
           </article>
 
@@ -495,18 +494,18 @@
           <article data-category="media-outreach" class="team-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-[#0EA5E9] flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-800 font-extrabold text-sm flex items-center justify-center tracking-wider">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-800 font-heading font-extrabold text-sm flex items-center justify-center tracking-wider">
                   MS
                 </div>
                 <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200/80">
                   Media &amp; Outreach
                 </span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 leading-snug">Mayuri Sinha</h3>
+              <h3 class="font-heading text-lg font-bold text-slate-900 leading-snug">Mayuri Sinha</h3>
               <p class="text-sm font-medium text-slate-600 mt-1">Corporate Outreach Coordinator</p>
             </div>
             <div class="mt-5 pt-3 border-t border-slate-100 font-mono-tech text-[11px] text-slate-400">
-              ROLE // 12
+              MEMBER // 12
             </div>
           </article>
 
@@ -515,39 +514,39 @@
     </section>
 
     <!-- =====================================================================
-         5. TEAM MANAGEMENT AND RESPONSIBILITIES (Interactive Tabs + Full Text)
+         5. TEAM MANAGEMENT AND RESPONSIBILITIES (Lead Roles + Team Roles)
          ===================================================================== -->
     <section id="team-management" class="py-20 lg:py-28 bg-white border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Section Header -->
-        <div class="max-w-3xl mb-12">
+        <div class="max-w-3xl mb-10">
           <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#0284C7]">
-            Organizational Structure
+            Structure &amp; Accountability
           </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-2">
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-2">
             Team Management and Responsibilities
           </h2>
           <p class="mt-3 text-base sm:text-lg text-slate-600">
-            Explore how our Lead Roles and Team Roles coordinate research, budgeting, engineering, and community outreach.
+            Detailed responsibilities across our Lead Roles and Team Roles for WaveGrid and AERIS.
           </p>
         </div>
 
-        <!-- Category Switcher Tabs (Lead Roles vs. Team Roles vs. View All) -->
-        <div role="tablist" aria-label="Role categories" class="inline-flex flex-wrap p-1.5 rounded-2xl bg-[#F8FAFC] border border-slate-200 mb-10 gap-1">
-          <button type="button" role="tab" aria-selected="true" data-role-tab="all" class="role-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0B192C] text-white shadow-sm transition-all cursor-pointer">
+        <!-- Category Filter Tabs -->
+        <div role="tablist" aria-label="Team management role groups" class="inline-flex flex-wrap p-1.5 rounded-2xl bg-[#F8FAFC] border border-slate-200 mb-12 gap-1">
+          <button type="button" role="tab" aria-selected="true" data-role-tab="all" class="role-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-bold bg-[#0B192C] text-white shadow-sm transition-all cursor-pointer">
             All Roles <span class="font-mono-tech opacity-75 ml-1">(8)</span>
           </button>
-          <button type="button" role="tab" aria-selected="false" data-role-tab="lead" class="role-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+          <button type="button" role="tab" aria-selected="false" data-role-tab="lead" class="role-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
             Lead Roles <span class="font-mono-tech opacity-75 ml-1">(6)</span>
           </button>
-          <button type="button" role="tab" aria-selected="false" data-role-tab="team" class="role-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+          <button type="button" role="tab" aria-selected="false" data-role-tab="team" class="role-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
             Team Roles <span class="font-mono-tech opacity-75 ml-1">(2)</span>
           </button>
         </div>
 
-        <!-- LEAD ROLES GROUP (6 Roles — Exact Transcript Text) -->
-        <div id="lead-roles-group" class="mb-14">
+        <!-- LEAD ROLES (Exact 6 Roles from Transcript) -->
+        <div id="lead-roles-section" class="mb-14">
           <div class="flex items-center gap-3 mb-6">
             <span class="px-3 py-1 rounded-lg bg-[#0B192C] text-amber-400 font-mono-tech text-xs font-bold uppercase tracking-wider">
               Lead Roles
@@ -557,13 +556,13 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-            <!-- 1. Founder and Project Lead -->
+            <!-- Founder and Project Lead -->
             <article class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-7 sm:p-8 shadow-xs hover:border-[#0EA5E9]/60 transition-colors">
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono-tech text-xs font-bold text-[#0284C7]">LEAD // 01</span>
-                <span class="text-xs font-semibold text-slate-500">Executive Direction</span>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono-tech text-xs font-bold text-[#0284C7]">LEAD ROLE // 01</span>
+                <span class="text-xs font-semibold text-slate-500">Leadership &amp; Direction</span>
               </div>
-              <h3 class="text-xl font-extrabold text-slate-900 mb-4">
+              <h3 class="font-heading text-xl font-extrabold text-slate-900 mb-4">
                 Founder and Project Lead
               </h3>
               <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -576,13 +575,13 @@
               </div>
             </article>
 
-            <!-- 2. Assistant Manager -->
+            <!-- Assistant Manager -->
             <article class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-7 sm:p-8 shadow-xs hover:border-[#0EA5E9]/60 transition-colors">
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono-tech text-xs font-bold text-[#0284C7]">LEAD // 02</span>
-                <span class="text-xs font-semibold text-slate-500">Operations &amp; Coordination</span>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono-tech text-xs font-bold text-[#0284C7]">LEAD ROLE // 02</span>
+                <span class="text-xs font-semibold text-slate-500">Organization &amp; Support</span>
               </div>
-              <h3 class="text-xl font-extrabold text-slate-900 mb-4">
+              <h3 class="font-heading text-xl font-extrabold text-slate-900 mb-4">
                 Assistant Manager
               </h3>
               <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -592,13 +591,13 @@
               </div>
             </article>
 
-            <!-- 3. Media and Outreach Lead -->
+            <!-- Media and Outreach Lead -->
             <article class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-7 sm:p-8 shadow-xs hover:border-[#0EA5E9]/60 transition-colors">
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono-tech text-xs font-bold text-[#0284C7]">LEAD // 03</span>
-                <span class="text-xs font-semibold text-slate-500">Public Engagement &amp; Interviews</span>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono-tech text-xs font-bold text-[#0284C7]">LEAD ROLE // 03</span>
+                <span class="text-xs font-semibold text-slate-500">Communication &amp; Resident Interviews</span>
               </div>
-              <h3 class="text-xl font-extrabold text-slate-900 mb-4">
+              <h3 class="font-heading text-xl font-extrabold text-slate-900 mb-4">
                 Media and Outreach Lead
               </h3>
               <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -611,13 +610,13 @@
               </div>
             </article>
 
-            <!-- 4. Research Lead -->
+            <!-- Research Lead -->
             <article class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-7 sm:p-8 shadow-xs hover:border-[#0EA5E9]/60 transition-colors">
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono-tech text-xs font-bold text-[#0284C7]">LEAD // 04</span>
-                <span class="text-xs font-semibold text-slate-500">Scientific Foundation</span>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono-tech text-xs font-bold text-[#0284C7]">LEAD ROLE // 04</span>
+                <span class="text-xs font-semibold text-slate-500">Research &amp; Document Review</span>
               </div>
-              <h3 class="text-xl font-extrabold text-slate-900 mb-4">
+              <h3 class="font-heading text-xl font-extrabold text-slate-900 mb-4">
                 Research Lead
               </h3>
               <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -627,13 +626,13 @@
               </div>
             </article>
 
-            <!-- 5. Material and Budget Lead -->
+            <!-- Material and Budget Lead -->
             <article class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-7 sm:p-8 shadow-xs hover:border-[#0EA5E9]/60 transition-colors">
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono-tech text-xs font-bold text-[#0284C7]">LEAD // 05</span>
-                <span class="text-xs font-semibold text-slate-500">Materials &amp; Cost Strategy</span>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono-tech text-xs font-bold text-[#0284C7]">LEAD ROLE // 05</span>
+                <span class="text-xs font-semibold text-slate-500">Cost &amp; Material Evaluation</span>
               </div>
-              <h3 class="text-xl font-extrabold text-slate-900 mb-4">
+              <h3 class="font-heading text-xl font-extrabold text-slate-900 mb-4">
                 Material and Budget Lead
               </h3>
               <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -646,13 +645,13 @@
               </div>
             </article>
 
-            <!-- 6. Design and Development Lead -->
+            <!-- Design and Development Lead -->
             <article class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-7 sm:p-8 shadow-xs hover:border-[#0EA5E9]/60 transition-colors">
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono-tech text-xs font-bold text-[#0284C7]">LEAD // 06</span>
-                <span class="text-xs font-semibold text-slate-500">Prototyping &amp; Technical Execution</span>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono-tech text-xs font-bold text-[#0284C7]">LEAD ROLE // 06</span>
+                <span class="text-xs font-semibold text-slate-500">Creation, Testing &amp; Refinement</span>
               </div>
-              <h3 class="text-xl font-extrabold text-slate-900 mb-4">
+              <h3 class="font-heading text-xl font-extrabold text-slate-900 mb-4">
                 Design and Development Lead
               </h3>
               <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -665,8 +664,8 @@
           </div>
         </div>
 
-        <!-- TEAM ROLES GROUP (2 Roles — Exact Transcript Text) -->
-        <div id="team-roles-group">
+        <!-- TEAM ROLES (Exact 2 Roles from Transcript) -->
+        <div id="team-roles-section">
           <div class="flex items-center gap-3 mb-6">
             <span class="px-3 py-1 rounded-lg bg-[#0EA5E9] text-white font-mono-tech text-xs font-bold uppercase tracking-wider">
               Team Roles
@@ -676,13 +675,13 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-            <!-- 1. Design and Development Team -->
+            <!-- Design and Development Team -->
             <article class="rounded-2xl bg-[#0B192C] text-white border border-slate-800 p-7 sm:p-8 shadow-md">
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono-tech text-xs font-bold text-[#0EA5E9]">TEAM // 01</span>
-                <span class="text-xs font-semibold text-slate-400">Engineering &amp; Testing</span>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono-tech text-xs font-bold text-[#0EA5E9]">TEAM ROLE // 01</span>
+                <span class="text-xs font-semibold text-slate-400">Practical Solutions &amp; Testing</span>
               </div>
-              <h3 class="text-xl font-extrabold text-white mb-4">
+              <h3 class="font-heading text-xl font-extrabold text-white mb-4">
                 Design and Development Team
               </h3>
               <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -690,13 +689,13 @@
               </p>
             </article>
 
-            <!-- 2. Media and Outreach Team -->
+            <!-- Media and Outreach Team -->
             <article class="rounded-2xl bg-[#0B192C] text-white border border-slate-800 p-7 sm:p-8 shadow-md">
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="font-mono-tech text-xs font-bold text-[#F59E0B]">TEAM // 02</span>
-                <span class="text-xs font-semibold text-slate-400">Awareness &amp; Stakeholder Relations</span>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono-tech text-xs font-bold text-[#F59E0B]">TEAM ROLE // 02</span>
+                <span class="text-xs font-semibold text-slate-400">Vision Sharing &amp; Community Ties</span>
               </div>
-              <h3 class="text-xl font-extrabold text-white mb-4">
+              <h3 class="font-heading text-xl font-extrabold text-white mb-4">
                 Media and Outreach Team
               </h3>
               <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -711,34 +710,99 @@
     </section>
 
     <!-- =====================================================================
-         6. SUPPORT OUR MISSION / CTA BANNER
+         6. "GET ON THE LIST" SUBSCRIPTION & SUPPORT SECTION
          ===================================================================== -->
-    <section id="support-mission" class="py-20 lg:py-24 bg-[#F8FAFC]">
+    <section id="get-on-the-list" class="py-20 lg:py-24 bg-[#F8FAFC]">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="rounded-3xl bg-gradient-to-br from-[#0B192C] via-[#0F233C] to-[#0B192C] border border-slate-800 p-8 sm:p-12 lg:p-14 shadow-2xl relative overflow-hidden">
-          <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#F59E0B]/15 blur-3xl pointer-events-none"></div>
+          <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#0EA5E9]/15 blur-3xl pointer-events-none"></div>
 
-          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div class="max-w-2xl text-white">
-              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-400 font-mono-tech text-xs font-bold uppercase tracking-wider mb-4">
-                Partner With WaveGrid
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+            <!-- Left Copy -->
+            <div class="lg:col-span-5 text-white">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-400 text-xs font-bold uppercase tracking-wider mb-4">
+                Get on the List
               </span>
-              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                Support Our Mission
+              <h2 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight">
+                Get on the List
               </h2>
               <p class="mt-3 text-base sm:text-lg text-slate-300 leading-relaxed">
-                If you or your company wants to learn more about WaveGrid and our design AERIS, or about how you can support us, feel free to let us know through email or text.
+                Sign up to receive the first word when we go live.
               </p>
+
+              <div class="mt-7 pt-6 border-t border-slate-700/80 flex flex-wrap gap-3">
+                <a href="contact.html#support" class="px-4 py-2 rounded-xl bg-[#F59E0B] hover:bg-amber-400 text-slate-950 font-heading font-bold text-xs transition-colors">
+                  Support Our Mission
+                </a>
+                <a href="contact.html" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
+                  Sponsoring
+                </a>
+                <a href="contact.html" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-colors">
+                  Fundraiser
+                </a>
+              </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3.5 shrink-0">
-              <a href="#contact-footer" class="px-7 py-4 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm sm:text-base text-center shadow-lg shadow-amber-500/20 transition-all">
-                Support Our Mission
-              </a>
-              <a href="index.html" class="px-6 py-4 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm sm:text-base text-center transition-colors">
-                Back to Home
-              </a>
+            <!-- Right Subscription Form -->
+            <div class="lg:col-span-7">
+              <form id="newsletter-form" class="bg-white/5 backdrop-blur-sm border border-slate-700/80 rounded-2xl p-6 sm:p-8 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="sub-first-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                      First Name
+                    </label>
+                    <input
+                      type="text"
+                      id="sub-first-name"
+                      name="firstName"
+                      required
+                      placeholder="First Name"
+                      class="w-full px-4 py-3 rounded-xl bg-[#0B192C] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent"
+                    >
+                  </div>
+                  <div>
+                    <label for="sub-last-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                      Last Name
+                    </label>
+                    <input
+                      type="text"
+                      id="sub-last-name"
+                      name="lastName"
+                      required
+                      placeholder="Last Name"
+                      class="w-full px-4 py-3 rounded-xl bg-[#0B192C] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent"
+                    >
+                  </div>
+                </div>
+
+                <div>
+                  <label for="sub-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    id="sub-email"
+                    name="email"
+                    required
+                    placeholder="you@example.com"
+                    class="w-full px-4 py-3 rounded-xl bg-[#0B192C] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent"
+                  >
+                </div>
+
+                <div class="pt-2">
+                  <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-heading font-bold text-sm sm:text-base shadow-lg shadow-sky-500/20 transition-all cursor-pointer">
+                    Subscribe
+                  </button>
+                </div>
+
+                <!-- Exact Confirmation Message -->
+                <div id="newsletter-confirmation" role="status" aria-live="polite" class="hidden rounded-xl bg-emerald-500/15 border border-emerald-400/40 px-4 py-3 text-sm font-semibold text-emerald-300">
+                  Thanks for submitting!
+                </div>
+              </form>
             </div>
+
           </div>
         </div>
       </div>
@@ -746,14 +810,14 @@
   </main>
 
   <!-- =====================================================================
-       7. COMPREHENSIVE FOOTER (Exact Contact Details, Links & Socials)
+       7. FULL FOOTER WITH FORT MILL, SC CONTACT INFO, SOCIALS & POLICIES
        ===================================================================== -->
   <footer id="contact-footer" class="bg-[#0B192C] text-slate-300 border-t border-slate-800 pt-16 pb-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
 
-        <!-- Column 1: WaveGrid / AERIS Branding & Socials -->
+        <!-- Column 1: WaveGrid / AERIS Brand & Social Channels -->
         <div class="lg:col-span-4">
           <a href="index.html" class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] flex items-center justify-center text-white">
@@ -764,7 +828,7 @@
               </svg>
             </div>
             <div>
-              <span class="font-extrabold text-xl tracking-tight text-white block leading-none">
+              <span class="font-heading font-extrabold text-xl tracking-tight text-white block leading-none">
                 WAVE<span class="text-[#0EA5E9]">GRID</span>
               </span>
               <span class="font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-amber-400">
@@ -777,50 +841,48 @@
             WaveGrid is a student-led team working on Aeris, a design idea for improving flood response and helping people during natural disasters.
           </p>
 
-          <!-- Social Channels from Transcript -->
           <div class="mt-6">
-            <span class="font-mono-tech text-xs font-bold uppercase tracking-wider text-slate-400 block mb-3">Contact &amp; Outreach Channels</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-3">Contact &amp; Outreach</span>
             <div class="flex flex-wrap items-center gap-2.5">
-              <a href="#contact-footer" class="px-3.5 py-2 rounded-xl bg-[#0F233C] hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-white transition-colors">
-                Our Instagram
+              <a href="contact.html" class="px-3.5 py-2 rounded-xl bg-[#0F233C] hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-white transition-colors">
+                Instagram
               </a>
-              <a href="#contact-footer" class="px-3.5 py-2 rounded-xl bg-[#0F233C] hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-white transition-colors">
-                Our Facebook Channel
+              <a href="contact.html" class="px-3.5 py-2 rounded-xl bg-[#0F233C] hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-white transition-colors">
+                Facebook
               </a>
-              <a href="#contact-footer" class="px-3.5 py-2 rounded-xl bg-[#0F233C] hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-white transition-colors">
-                Our TikTok Channel
+              <a href="contact.html" class="px-3.5 py-2 rounded-xl bg-[#0F233C] hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-white transition-colors">
+                TikTok
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Column 2: Website Pages -->
+        <!-- Column 2: Pages -->
         <div class="lg:col-span-3">
-          <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Navigation</h3>
+          <h3 class="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">Navigation</h3>
           <ul class="space-y-2.5 text-sm">
             <li><a href="index.html" class="hover:text-[#0EA5E9] transition-colors">Home</a></li>
             <li><a href="about.html" class="text-[#0EA5E9] font-semibold">About Us</a></li>
-            <li><a href="index.html#overview-details" class="hover:text-[#0EA5E9] transition-colors">Overview and Details</a></li>
-            <li><a href="index.html#pavement-design" class="hover:text-[#0EA5E9] transition-colors">Pavement System Design</a></li>
-            <li><a href="#contact-footer" class="hover:text-[#0EA5E9] transition-colors">Contact &amp; Outreach</a></li>
-            <li><a href="#contact-footer" class="hover:text-[#0EA5E9] transition-colors">Contact</a></li>
+            <li><a href="overview.html" class="hover:text-[#0EA5E9] transition-colors">Overview &amp; Deployment Plan</a></li>
+            <li><a href="pavement.html" class="hover:text-[#0EA5E9] transition-colors">Pavement System Design</a></li>
+            <li><a href="contact.html" class="hover:text-[#0EA5E9] transition-colors">Contact &amp; Outreach</a></li>
           </ul>
         </div>
 
-        <!-- Column 3: Support & Initiatives -->
+        <!-- Column 3: Support -->
         <div class="lg:col-span-2">
-          <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Get Involved</h3>
+          <h3 class="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">Support</h3>
           <ul class="space-y-2.5 text-sm">
-            <li><a href="#support-mission" class="text-amber-400 hover:text-amber-300 font-semibold transition-colors">Support Our Mission</a></li>
-            <li><a href="#support-mission" class="hover:text-[#0EA5E9] transition-colors">Sponsoring</a></li>
-            <li><a href="#support-mission" class="hover:text-[#0EA5E9] transition-colors">Fundraiser</a></li>
-            <li><a href="#founder-story" class="hover:text-[#0EA5E9] transition-colors">Founder Story</a></li>
+            <li><a href="contact.html#support" class="text-amber-400 hover:text-amber-300 font-semibold transition-colors">Support Our Mission</a></li>
+            <li><a href="contact.html" class="hover:text-[#0EA5E9] transition-colors">Sponsoring</a></li>
+            <li><a href="contact.html" class="hover:text-[#0EA5E9] transition-colors">Fundraiser</a></li>
+            <li><a href="#get-on-the-list" class="hover:text-[#0EA5E9] transition-colors">Get on the List</a></li>
           </ul>
         </div>
 
-        <!-- Column 4: Exact Contact Information from Transcript -->
+        <!-- Column 4: Fort Mill, SC Contact Information -->
         <div class="lg:col-span-3">
-          <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Connect with Us</h3>
+          <h3 class="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">Contact Information</h3>
           <ul class="space-y-3 text-sm text-slate-300">
             <li class="flex items-start gap-3">
               <svg class="w-5 h-5 text-[#0EA5E9] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -846,12 +908,12 @@
 
       </div>
 
-      <!-- Bottom Legal & Policy Links -->
+      <!-- Bottom Policy Links -->
       <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
         <p>&copy; <span id="current-year"></span> WaveGrid &amp; AERIS. All rights reserved.</p>
         <div class="flex items-center space-x-6">
-          <a href="#contact-footer" class="hover:text-white transition-colors">Privacy Policy</a>
-          <a href="#contact-footer" class="hover:text-white transition-colors">Accessibility Statement</a>
+          <button id="privacy-policy-btn" type="button" class="hover:text-white transition-colors cursor-pointer">Privacy Policy</button>
+          <button id="accessibility-statement-btn" type="button" class="hover:text-white transition-colors cursor-pointer">Accessibility Statement</button>
         </div>
       </div>
 
@@ -859,7 +921,29 @@
   </footer>
 
   <!-- =====================================================================
-       VANILLA JAVASCRIPT: MOBILE DRAWER, TEAM FILTERING & ROLE TABS
+       8. ACCESSIBLE POLICY MODAL DIALOG (Privacy Policy & Accessibility)
+       ===================================================================== -->
+  <div id="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs">
+    <div class="w-full max-w-lg rounded-3xl bg-[#0F233C] text-white border border-slate-700 p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between gap-4 pb-4 mb-4 border-b border-slate-800">
+        <h3 id="policy-modal-title" class="font-heading text-xl font-bold text-white">Policy Information</h3>
+        <button id="close-policy-modal" type="button" aria-label="Close modal" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p id="policy-modal-body" class="text-sm sm:text-base text-slate-300 leading-relaxed"></p>
+      <div class="mt-6 flex justify-end">
+        <button id="dismiss-policy-modal" type="button" class="px-5 py-2.5 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-heading font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VANILLA JAVASCRIPT: DRAWER, TEAM FILTER, ROLE TABS, FORM & MODAL
        ===================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -870,7 +954,7 @@
           yearEl.textContent = new Date().getFullYear();
         }
 
-        // 2. Responsive Mobile Navigation Toggle
+        // 2. Responsive Mobile Drawer Toggle
         const menuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         const iconOpen = document.getElementById('icon-open');
@@ -880,7 +964,6 @@
         const toggleMenu = (forceClose = false) => {
           const isOpen = !mobileMenu.classList.contains('hidden');
           const shouldOpen = forceClose ? false : !isOpen;
-
           mobileMenu.classList.toggle('hidden', !shouldOpen);
           iconOpen.classList.toggle('hidden', shouldOpen);
           iconClose.classList.toggle('hidden', !shouldOpen);
@@ -902,7 +985,6 @@
           btn.addEventListener('click', () => {
             const selectedFilter = btn.getAttribute('data-filter');
 
-            // Update active pill styling
             filterButtons.forEach(b => {
               b.classList.remove('bg-[#0B192C]', 'text-white', 'font-bold', 'shadow-sm');
               b.classList.add('bg-white', 'text-slate-700', 'font-semibold', 'border', 'border-slate-200');
@@ -910,7 +992,6 @@
             btn.classList.remove('bg-white', 'text-slate-700', 'font-semibold', 'border', 'border-slate-200');
             btn.classList.add('bg-[#0B192C]', 'text-white', 'font-bold', 'shadow-sm');
 
-            // Filter cards
             teamCards.forEach(card => {
               const categories = (card.getAttribute('data-category') || '').split(' ');
               const isMatch = selectedFilter === 'all' || categories.includes(selectedFilter);
@@ -919,16 +1000,15 @@
           });
         });
 
-        // 4. Team Management & Responsibilities Tab Switcher
+        // 4. Team Management and Responsibilities Tab Filtering
         const roleTabButtons = document.querySelectorAll('.role-tab-btn');
-        const leadRolesGroup = document.getElementById('lead-roles-group');
-        const teamRolesGroup = document.getElementById('team-roles-group');
+        const leadRolesSection = document.getElementById('lead-roles-section');
+        const teamRolesSection = document.getElementById('team-roles-section');
 
         roleTabButtons.forEach(tab => {
           tab.addEventListener('click', () => {
             const targetTab = tab.getAttribute('data-role-tab');
 
-            // Update active tab styling & ARIA state
             roleTabButtons.forEach(t => {
               t.setAttribute('aria-selected', 'false');
               t.classList.remove('bg-[#0B192C]', 'text-white', 'font-bold', 'shadow-sm');
@@ -938,19 +1018,75 @@
             tab.classList.remove('text-slate-600', 'font-semibold');
             tab.classList.add('bg-[#0B192C]', 'text-white', 'font-bold', 'shadow-sm');
 
-            // Show/hide role groups
             if (targetTab === 'all') {
-              leadRolesGroup.classList.remove('hidden');
-              leadRolesGroup.classList.add('mb-14');
-              teamRolesGroup.classList.remove('hidden');
+              leadRolesSection.classList.remove('hidden');
+              leadRolesSection.classList.add('mb-14');
+              teamRolesSection.classList.remove('hidden');
             } else if (targetTab === 'lead') {
-              leadRolesGroup.classList.remove('hidden', 'mb-14');
-              teamRolesGroup.classList.add('hidden');
+              leadRolesSection.classList.remove('hidden', 'mb-14');
+              teamRolesSection.classList.add('hidden');
             } else if (targetTab === 'team') {
-              leadRolesGroup.classList.add('hidden');
-              teamRolesGroup.classList.remove('hidden');
+              leadRolesSection.classList.add('hidden');
+              teamRolesSection.classList.remove('hidden');
             }
           });
+        });
+
+        // 5. "Get on the List" Subscription Form Handler
+        const newsletterForm = document.getElementById('newsletter-form');
+        const confirmationBox = document.getElementById('newsletter-confirmation');
+
+        if (newsletterForm && confirmationBox) {
+          newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            confirmationBox.textContent = 'Thanks for submitting!';
+            confirmationBox.classList.remove('hidden');
+            newsletterForm.reset();
+          });
+        }
+
+        // 6. Accessible Privacy Policy & Accessibility Statement Modal
+        const policyModal = document.getElementById('policy-modal');
+        const policyModalTitle = document.getElementById('policy-modal-title');
+        const policyModalBody = document.getElementById('policy-modal-body');
+        const closeModalBtn = document.getElementById('close-policy-modal');
+        const dismissModalBtn = document.getElementById('dismiss-policy-modal');
+
+        const openPolicyModal = (title, body) => {
+          if (!policyModal || !policyModalTitle || !policyModalBody) return;
+          policyModalTitle.textContent = title;
+          policyModalBody.textContent = body;
+          policyModal.classList.remove('hidden');
+          closeModalBtn?.focus();
+        };
+
+        const closePolicyModal = () => {
+          policyModal?.classList.add('hidden');
+        };
+
+        document.getElementById('privacy-policy-btn')?.addEventListener('click', () => {
+          openPolicyModal(
+            'Privacy Policy',
+            'WaveGrid & AERIS uses contact and subscription information solely to share project updates or respond to messages sent to mfrps.globalinitiative@gmail.com.'
+          );
+        });
+
+        document.getElementById('accessibility-statement-btn')?.addEventListener('click', () => {
+          openPolicyModal(
+            'Accessibility Statement',
+            'WaveGrid & AERIS is built with clear typography, strong contrast, and keyboard/touch-friendly navigation. Contact 803-650-8841 or mfrps.globalinitiative@gmail.com for assistance.'
+          );
+        });
+
+        closeModalBtn?.addEventListener('click', closePolicyModal);
+        dismissModalBtn?.addEventListener('click', closePolicyModal);
+        policyModal?.addEventListener('click', (e) => {
+          if (e.target === policyModal) closePolicyModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && policyModal && !policyModal.classList.contains('hidden')) {
+            closePolicyModal();
+          }
         });
       } catch (err) {
         console.error('WaveGrid About Us script error:', err);
