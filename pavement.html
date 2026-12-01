@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pavement System Design | WaveGrid &amp; AERIS</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Design Tokens & Architectural Styling -->
+  <style>
+    :root {
+      --color-navy-deep: #0B192C;
+      --color-navy-surface: #0F233C;
+      --color-cyan-primary: #0EA5E9;
+      --color-cyan-dark: #0284C7;
+      --color-amber-alert: #F59E0B;
+      --color-orange-alert: #EA580C;
+      --color-bg-offwhite: #F8FAFC;
+      --color-slate-ink: #0F172A;
+      --color-slate-muted: #475569;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--color-bg-offwhite);
+      color: var(--color-slate-ink);
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Engineering Blueprint Grid Overlay */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Subtle Pulse for Active Telemetry Node */
+    @keyframes telemetryPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    .telemetry-ping {
+      animation: telemetryPulse 2.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/20 selection:text-sky-900">
+
+  <!-- =====================================================================
+       1. STICKY TOP NAVIGATION BAR
+       ===================================================================== -->
+  <header id="navbar" class="sticky top-0 z-50 w-full bg-[#0B192C]/95 backdrop-blur-md border-b border-slate-800/80 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+
+        <!-- Brand Logo Mark: WaveGrid / AERIS -->
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] flex items-center justify-center text-white shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 5-3 5 0" />
+              <path d="M2 17c2.5-3 5-3 7.5 0s5 3 7.5 0 5-3 5 0" />
+              <path d="M12 3v4M8 5h8" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-heading font-extrabold text-lg tracking-tight text-white leading-none">
+              WAVE<span class="text-[#0EA5E9]">GRID</span>
+            </span>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-amber-400 mt-1">
+              AERIS Initiative
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center space-x-6">
+          <a href="index.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Home</a>
+          <a href="about.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">About Us</a>
+          <a href="overview.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Overview</a>
+          <a href="pavement.html" aria-current="page" class="text-sm font-semibold text-white border-b-2 border-[#0EA5E9] py-1">Pavement System Design</a>
+          <a href="contact.html" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Contact &amp; Outreach</a>
+        </nav>
+
+        <!-- Desktop CTA Button -->
+        <div class="hidden xl:flex items-center gap-3">
+          <a href="#support-mission" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] hover:from-amber-400 hover:to-orange-500 text-slate-950 font-heading font-bold text-sm shadow-lg shadow-amber-500/20 transition-all hover:scale-[1.02]">
+            Support Our Mission
+          </a>
+        </div>
+
+        <!-- Mobile / Tablet Menu Toggle Button -->
+        <div class="xl:hidden flex items-center gap-3">
+          <a href="#support-mission" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-[#F59E0B] text-slate-950 font-heading font-bold text-xs">
+            Support Our Mission
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] transition-colors">
+            <svg id="icon-open" class="h-6 w-6 block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-close" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-[#0F233C] border-b border-slate-800 px-4 pt-3 pb-6 space-y-1.5 shadow-2xl">
+      <a href="index.html" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:text-white hover:bg-slate-800/50 transition-colors">Home</a>
+      <a href="about.html" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:text-white hover:bg-slate-800/50 transition-colors">About Us</a>
+      <a href="overview.html" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:text-white hover:bg-slate-800/50 transition-colors">Overview</a>
+      <a href="pavement.html" aria-current="page" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-white bg-slate-800/70 border-l-4 border-[#0EA5E9]">Pavement System Design</a>
+      <a href="contact.html" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:text-white hover:bg-slate-800/50 transition-colors">Contact &amp; Outreach</a>
+      <div class="pt-3 border-t border-slate-700/80">
+        <a href="#support-mission" class="mobile-link block w-full text-center px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] text-slate-950 font-heading font-bold text-base shadow-md">
+          Support Our Mission
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. HERO HEADER: PAVEMENT SYSTEM DESIGN
+         ===================================================================== -->
+    <section class="relative overflow-hidden bg-[#0B192C] text-white blueprint-grid pt-14 pb-20 lg:pt-20 lg:pb-24 border-b border-slate-800">
+      <div class="absolute -top-28 -left-28 w-96 h-96 rounded-full bg-[#0EA5E9]/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-[#F59E0B]/10 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Breadcrumb Context -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-6">
+          <a href="index.html" class="hover:text-[#0EA5E9] transition-colors">Home</a>
+          <span>/</span>
+          <span class="text-slate-500">Portfolio / Projects</span>
+          <span>/</span>
+          <span class="text-[#0EA5E9]">Pavement System Design</span>
+        </nav>
+
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#0F233C] border border-sky-500/30 text-sky-300 text-xs font-semibold uppercase tracking-wider mb-5">
+            <span class="w-2 h-2 rounded-full bg-[#0EA5E9]"></span>
+            <span>Deployable &amp; Trackable Pavement System</span>
+          </div>
+
+          <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-5">
+            Pavement System <span class="text-[#0EA5E9]">Design</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-3xl">
+            Showcases the design and functionality of Aeris’s deployable and trackable pavement system for flood survivors, demonstrating its practical application and innovative approach.
+          </p>
+
+          <!-- Quick Jump Links -->
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#model-showcase" class="px-5 py-2.5 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-heading font-bold text-xs sm:text-sm shadow-lg shadow-sky-500/20 transition-all">
+              01. Model Visuals &amp; Video
+            </a>
+            <a href="#system-operation" class="px-5 py-2.5 rounded-xl bg-[#0F233C] hover:bg-slate-800 border border-slate-700 text-white font-heading font-bold text-xs sm:text-sm transition-colors">
+              02. How the System Operates
+            </a>
+            <a href="#development-roadmap" class="px-5 py-2.5 rounded-xl bg-[#0F233C] hover:bg-slate-800 border border-slate-700 text-white font-heading font-bold text-xs sm:text-sm transition-colors">
+              03. Development &amp; Future Steps
+            </a>
+            <a href="#project-nav-support" class="px-5 py-2.5 rounded-xl bg-[#0F233C] hover:bg-slate-800 border border-amber-500/40 text-amber-400 font-heading font-bold text-xs sm:text-sm transition-colors">
+              04. Project Links &amp; Support
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. MAIN SECTION: PAVEMENT SYSTEM DESIGN & INTERACTIVE MODEL SHOWCASE
+         ===================================================================== -->
+    <section id="model-showcase" class="py-20 lg:py-28 bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Exact Transcript Description Block -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl bg-[#F8FAFC] border border-slate-200 p-7 sm:p-10 mb-14 shadow-xs">
+          <div class="lg:col-span-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#0284C7]">Portfolio Project // Aeris</span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-3">
+              Pavement System Design
+            </h2>
+            <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+              Showcases the design and functionality of Aeris’s deployable and trackable pavement system for flood survivors. Features high-quality images and videos of the model, demonstrating its practical application and innovative approach.
+            </p>
+          </div>
+          <div class="lg:col-span-4 rounded-2xl bg-[#0B192C] text-white p-5 border border-slate-800">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">Media Gallery Notice</div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Interactive model views and demonstration previews below represent the deployable pavement system architecture; final model photos and videos are integrated from the project media gallery.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Model View Frames + 1 Model Demonstration Video Preview -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+          <!-- Frame 1: Deployable Vault & Lid Release View -->
+          <article class="rounded-2xl bg-[#0B192C] text-white border border-slate-800 overflow-hidden shadow-lg flex flex-col">
+            <div class="bg-[#07101D] p-5 border-b border-slate-800">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#0EA5E9] mb-3">
+                <span>Model Frame 01 // Vault &amp; Lid Release</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300">Sub-Surface</span>
+              </div>
+              <svg viewBox="0 0 360 190" class="w-full h-auto rounded-xl bg-[#0B192C] border border-slate-800/90" role="img" aria-label="Schematic of AERIS underground vault and hinged pavement lid release">
+                <!-- Pavement Slab -->
+                <rect x="0" y="96" width="118" height="20" fill="#475569" />
+                <rect x="242" y="96" width="118" height="20" fill="#475569" />
+                <rect x="0" y="116" width="360" height="74" fill="#1E293B" />
+                <text x="16" y="110" fill="#E2E8F0" font-size="8.5" font-weight="bold" font-family="monospace">PAVEMENT SURFACE</text>
+
+                <!-- Underground Vault -->
+                <rect x="118" y="96" width="124" height="76" rx="4" fill="#0F172A" stroke="#0EA5E9" stroke-width="2" />
+                <text x="180" y="162" text-anchor="middle" fill="#7DD3FC" font-size="8.5" font-weight="bold" font-family="monospace">UNDERGROUND VAULT</text>
+
+                <!-- Open Hinged Lids -->
+                <line x1="120" y1="96" x2="88" y2="54" stroke="#94A3B8" stroke-width="6" stroke-linecap="round" />
+                <line x1="240" y1="96" x2="272" y2="54" stroke="#94A3B8" stroke-width="6" stroke-linecap="round" />
+
+                <!-- Rising Water Sensor Alert -->
+                <rect x="0" y="64" width="360" height="32" fill="#0EA5E9" fill-opacity="0.28" />
+                <circle cx="132" cy="106" r="5" fill="#F59E0B" class="telemetry-ping" />
+                <text x="180" y="34" text-anchor="middle" fill="#FBBF24" font-size="9.5" font-weight="bold" font-family="monospace">ACTIVATION: WATER DETECTED / MANUAL</text>
+              </svg>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-heading text-lg font-bold text-white mb-2">
+                  Deployable Vault &amp; Lid Release View
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Shows AERIS stored underground and activated either by a person or automatically when rising water is detected, opening the lid to release the inflatable raft.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <span>Model Photo Slot // Vault Mechanism</span>
+                <button type="button" data-inspect-title="Deployable Vault & Lid Release View" data-inspect-note="Demonstrates underground storage beneath pavement and lid release upon manual or automatic water-detection activation. Final model photos are integrated from the project media gallery." class="inspect-btn text-[#0EA5E9] hover:text-sky-300 font-semibold cursor-pointer">
+                  Inspect Frame Details
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Frame 2: Rapid Air-Pump Inflation & Surface Raft View -->
+          <article class="rounded-2xl bg-[#0B192C] text-white border border-slate-800 overflow-hidden shadow-lg flex flex-col">
+            <div class="bg-[#07101D] p-5 border-b border-slate-800">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-3">
+                <span>Model Frame 02 // Air-Pump Inflation</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300">Surface Shelter</span>
+              </div>
+              <svg viewBox="0 0 360 190" class="w-full h-auto rounded-xl bg-[#0B192C] border border-slate-800/90" role="img" aria-label="Schematic of AERIS air pumps inflating raft to float on floodwater surface">
+                <!-- Floodwater Body -->
+                <rect x="0" y="72" width="360" height="74" fill="#0EA5E9" fill-opacity="0.35" />
+                <line x1="0" y1="72" x2="360" y2="72" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="5 3" />
+
+                <!-- Pavement Base -->
+                <rect x="0" y="146" width="360" height="44" fill="#1E293B" />
+                <rect x="122" y="146" width="116" height="32" rx="3" fill="#0F172A" stroke="#0EA5E9" stroke-width="1.5" />
+
+                <!-- Inflated Surface Raft -->
+                <path d="M138 66 C148 42, 212 42, 222 66" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" />
+                <rect x="124" y="62" width="112" height="20" rx="10" fill="#F59E0B" stroke="#FFFBEB" stroke-width="1.5" />
+                <text x="180" y="75" text-anchor="middle" fill="#0B192C" font-size="8.5" font-weight="800" font-family="sans-serif">SURFACE RAFT SHELTER</text>
+
+                <!-- Air Pump Indicator -->
+                <text x="180" y="28" text-anchor="middle" fill="#7DD3FC" font-size="9.5" font-weight="bold" font-family="monospace">AIR PUMPS INFLATE RAFT TO SURFACE</text>
+              </svg>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-heading text-lg font-bold text-white mb-2">
+                  Rapid Air-Pump Inflation &amp; Surface Raft View
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Illustrates air pumps quickly inflating the released raft so it floats to the surface where individuals can use it as an emergency shelter while awaiting rescue.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <span>Model Photo Slot // Buoyancy &amp; Shelter</span>
+                <button type="button" data-inspect-title="Rapid Air-Pump Inflation & Surface Raft View" data-inspect-note="Shows air pumps rapidly inflating the raft so it floats to the surface as an emergency shelter during severe flooding. Final model photos are integrated from the project media gallery." class="inspect-btn text-[#0EA5E9] hover:text-sky-300 font-semibold cursor-pointer">
+                  Inspect Frame Details
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Frame 3: Ground Tether & Tracking View -->
+          <article class="rounded-2xl bg-[#0B192C] text-white border border-slate-800 overflow-hidden shadow-lg flex flex-col">
+            <div class="bg-[#07101D] p-5 border-b border-slate-800">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-3">
+                <span>Model Frame 03 // Ground Tether &amp; Tracking</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">Trackable</span>
+              </div>
+              <svg viewBox="0 0 360 190" class="w-full h-auto rounded-xl bg-[#0B192C] border border-slate-800/90" role="img" aria-label="Schematic of AERIS raft tethered to ground anchor cable in moving floodwater">
+                <!-- Moving Floodwater -->
+                <rect x="0" y="72" width="360" height="74" fill="#0EA5E9" fill-opacity="0.32" />
+                <!-- Ground Anchor & Tether Cable -->
+                <rect x="0" y="146" width="360" height="44" fill="#1E293B" />
+                <rect x="168" y="156" width="24" height="10" rx="2" fill="#94A3B8" />
+                <path d="M180 156 Q172 118 180 82" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="4 2" fill="none" />
+
+                <!-- Tethered Raft -->
+                <rect x="124" y="62" width="112" height="20" rx="10" fill="#F59E0B" stroke="#FFFBEB" stroke-width="1.5" />
+                <text x="180" y="75" text-anchor="middle" fill="#0B192C" font-size="8.5" font-weight="800" font-family="sans-serif">TRACKABLE TETHERED UNIT</text>
+                <text x="180" y="28" text-anchor="middle" fill="#34D399" font-size="9.5" font-weight="bold" font-family="monospace">GROUND CABLE PREVENTS DRIFTING</text>
+              </svg>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-heading text-lg font-bold text-white mb-2">
+                  Ground Tether &amp; Tracking View
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Highlights how the raft remains connected to the ground by a cable to help prevent it from being carried away by strong floodwaters within the trackable pavement system.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <span>Model Photo Slot // Anchor &amp; Tracking</span>
+                <button type="button" data-inspect-title="Ground Tether & Tracking View" data-inspect-note="Focuses on the ground-connected safety cable preventing the raft from being carried away in strong floodwaters and supporting trackable pavement deployment. Final model photos are integrated from the project media gallery." class="inspect-btn text-[#0EA5E9] hover:text-sky-300 font-semibold cursor-pointer">
+                  Inspect Frame Details
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Frame 4: Model Demonstration Video Player Placeholder / Preview -->
+          <article class="rounded-2xl bg-[#0B192C] text-white border border-slate-800 overflow-hidden shadow-lg flex flex-col">
+            <div class="bg-[#07101D] p-5 border-b border-slate-800">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#0EA5E9] mb-3">
+                <span>Model Frame 04 // Video Demonstration</span>
+                <span id="video-status-pill" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">PREVIEW READY</span>
+              </div>
+
+              <!-- Interactive Video Preview Stage -->
+              <div id="video-preview-box" class="relative rounded-xl bg-gradient-to-br from-[#0F233C] to-[#0B192C] border border-slate-700/80 h-[190px] flex flex-col items-center justify-center p-5 text-center">
+                <button id="video-preview-btn" type="button" aria-label="Play Model Demonstration Preview" class="w-14 h-14 rounded-full bg-[#0EA5E9] hover:bg-[#0284C7] text-white flex items-center justify-center shadow-lg shadow-sky-500/30 transition-transform hover:scale-105 cursor-pointer mb-3">
+                  <svg id="video-play-icon" class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  <svg id="video-pause-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+                  </svg>
+                </button>
+                <div id="video-stage-label" class="font-heading text-sm font-bold text-white">
+                  AERIS Pavement System Model Walkthrough
+                </div>
+                <p id="video-stage-sub" class="text-xs text-slate-400 mt-1 max-w-xs">
+                  Select play to preview the demonstration sequence. Final model videos are integrated from the project media gallery.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-heading text-lg font-bold text-white mb-2">
+                  Model Demonstration Video Preview
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Demonstrates the practical application and innovative approach of the deployable and trackable pavement model from underground storage through surface inflation.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <span>Video Gallery Slot // Model Demo</span>
+                <span class="text-amber-400 font-semibold">Project Media Gallery</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Frame Inspection Status Banner (Shown when user clicks Inspect Frame Details) -->
+        <div id="frame-inspector-banner" class="hidden mt-8 rounded-2xl bg-[#0F233C] text-white border border-sky-500/40 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div id="inspector-title" class="font-heading text-base font-bold text-[#0EA5E9]"></div>
+            <p id="inspector-note" class="text-xs sm:text-sm text-slate-300 mt-1"></p>
+          </div>
+          <button id="close-inspector-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 shrink-0 cursor-pointer">
+            Close Note
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. HOW THE SYSTEM OPERATES (Exact Transcript Mechanics)
+         ===================================================================== -->
+    <section id="system-operation" class="py-20 lg:py-28 bg-[#0B192C] text-white border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl mb-14">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#0EA5E9] mb-2">
+            Mechanical &amp; Emergency Function
+          </span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            How the System Operates
+          </h2>
+          <p class="mt-3 text-base sm:text-lg text-slate-300 leading-relaxed">
+            Built to protect individuals trapped by rising floodwaters when traditional flood control systems such as levees, sandbags, dams, and flood control channels cannot protect people directly.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Mechanic 1 -->
+          <div class="rounded-2xl bg-[#0F233C] border border-slate-700/80 p-6 sm:p-7">
+            <span class="font-mono text-xs font-bold text-[#0EA5E9] block mb-3">01 // STORAGE &amp; ACTIVATION</span>
+            <h3 class="font-heading text-lg font-bold text-white mb-2.5">Underground &amp; Dual Activation</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              AERIS is stored underground and can be activated either by a person or automatically when rising water is detected.
+            </p>
+          </div>
+
+          <!-- Mechanic 2 -->
+          <div class="rounded-2xl bg-[#0F233C] border border-slate-700/80 p-6 sm:p-7">
+            <span class="font-mono text-xs font-bold text-[#0EA5E9] block mb-3">02 // LID RELEASE &amp; INFLATION</span>
+            <h3 class="font-heading text-lg font-bold text-white mb-2.5">Raft Release &amp; Rapid Inflation</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Once activated, the lid opens and an inflatable raft is released. Air pumps quickly inflate the raft, allowing it to float to the surface where it can be used as an emergency shelter.
+            </p>
+          </div>
+
+          <!-- Mechanic 3 -->
+          <div class="rounded-2xl bg-[#0F233C] border border-slate-700/80 p-6 sm:p-7">
+            <span class="font-mono text-xs font-bold text-amber-400 block mb-3">03 // GROUND CABLE TETHER</span>
+            <h3 class="font-heading text-lg font-bold text-white mb-2.5">Anchored Against Strong Currents</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              The raft remains connected to the ground by a cable, helping prevent it from being carried away by strong floodwaters.
+            </p>
+          </div>
+
+          <!-- Mechanic 4 -->
+          <div class="rounded-2xl bg-[#0F233C] border border-slate-700/80 p-6 sm:p-7">
+            <span class="font-mono text-xs font-bold text-emerald-400 block mb-3">04 // SURVIVOR PROTECTION</span>
+            <h3 class="font-heading text-lg font-bold text-white mb-2.5">Shelter While Awaiting Rescue</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              By providing people with a safe raft during emergencies, AERIS can help protect individuals while they wait for rescue.
+            </p>
+          </div>
+
+          <!-- Mechanic 5 -->
+          <div class="rounded-2xl bg-[#0F233C] border border-slate-700/80 p-6 sm:p-7 md:col-span-2">
+            <span class="font-mono text-xs font-bold text-[#0EA5E9] block mb-3">05 // COMMUNITY RESILIENCE</span>
+            <h3 class="font-heading text-lg font-bold text-white mb-2.5">Supporting Rescue &amp; Community Flexibility</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              This approach has the potential to reduce flood-related deaths, support rescue efforts, and improve community flexibility in areas that are increasingly affected by flooding and extreme weather.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. PROJECT DEVELOPMENT & FUTURE STEPS (Exact Transcript Items)
+         ===================================================================== -->
+    <section id="development-roadmap" class="py-20 lg:py-28 bg-[#F8FAFC] border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Part A: Project Development (4 Items) -->
+        <div class="mb-16">
+          <div class="max-w-3xl mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#0284C7]">Methodology</span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">
+              Project Development
+            </h2>
+            <p class="mt-2 text-base text-slate-600">
+              Our approach is methodical and efficient:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs">
+              <span class="font-heading text-2xl font-extrabold text-[#0EA5E9] block mb-2">01</span>
+              <h3 class="font-heading text-base font-bold text-slate-900 mb-2">Research and Community Input</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Engaging with communities to identify their unique challenges and needs.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs">
+              <span class="font-heading text-2xl font-extrabold text-[#0EA5E9] block mb-2">02</span>
+              <h3 class="font-heading text-base font-bold text-slate-900 mb-2">Design and Prototyping</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Creating scalable models and solutions for practical use.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs">
+              <span class="font-heading text-2xl font-extrabold text-[#0EA5E9] block mb-2">03</span>
+              <h3 class="font-heading text-base font-bold text-slate-900 mb-2">Feedback and Iteration</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Conducting workshops and sessions with stakeholders to refine our designs based on real-world feedback.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs">
+              <span class="font-heading text-2xl font-extrabold text-[#F59E0B] block mb-2">04</span>
+              <h3 class="font-heading text-base font-bold text-slate-900 mb-2">Deployment and Support</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Implementing our solutions in affected areas and providing ongoing support to ensure effectiveness.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: Future Steps (Exact 6 Items) -->
+        <div>
+          <div class="max-w-3xl mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#EA580C]">Next Milestones</span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">
+              Future Steps
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs flex items-center gap-4">
+              <span class="w-9 h-9 rounded-xl bg-amber-50 text-[#EA580C] font-heading font-extrabold text-xs flex items-center justify-center shrink-0">01</span>
+              <h3 class="font-heading text-base font-bold text-slate-900">Receiving Sponsorships</h3>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs flex items-center gap-4">
+              <span class="w-9 h-9 rounded-xl bg-sky-50 text-[#0284C7] font-heading font-extrabold text-xs flex items-center justify-center shrink-0">02</span>
+              <h3 class="font-heading text-base font-bold text-slate-900">Involving local stakeholders in the design process.</h3>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs flex items-center gap-4">
+              <span class="w-9 h-9 rounded-xl bg-sky-50 text-[#0284C7] font-heading font-extrabold text-xs flex items-center justify-center shrink-0">03</span>
+              <h3 class="font-heading text-base font-bold text-slate-900">Getting a patent</h3>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs flex items-center gap-4">
+              <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 font-heading font-extrabold text-xs flex items-center justify-center shrink-0">04</span>
+              <h3 class="font-heading text-base font-bold text-slate-900">Prioritizing eco-friendly materials and practices.</h3>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs flex items-center gap-4">
+              <span class="w-9 h-9 rounded-xl bg-[#0B192C] text-[#0EA5E9] font-heading font-extrabold text-xs flex items-center justify-center shrink-0">05</span>
+              <h3 class="font-heading text-base font-bold text-slate-900">Nationwide Deployment</h3>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-xs flex items-center gap-4">
+              <span class="w-9 h-9 rounded-xl bg-sky-50 text-[#0284C7] font-heading font-extrabold text-xs flex items-center justify-center shrink-0">06</span>
+              <h3 class="font-heading text-base font-bold text-slate-900">Leveraging cutting-edge technology for impact.</h3>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. PROJECT NAVIGATION & SUPPORT BAR (Previous, Next, Sponsoring, Fundraiser)
+         ===================================================================== -->
+    <section id="project-nav-support" class="py-16 bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-[#F8FAFC] border border-slate-200 p-6 sm:p-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+
+            <!-- Previous Project & Next Project Controls -->
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="overview.html" class="px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-heading font-bold text-xs sm:text-sm transition-colors flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#0284C7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
+                </svg>
+                <span>Previous Project</span>
+              </a>
+
+              <a href="contact.html" class="px-5 py-3 rounded-xl bg-[#0B192C] hover:bg-[#0F233C] text-white font-heading font-bold text-xs sm:text-sm transition-colors flex items-center gap-2">
+                <span>Next Project</span>
+                <svg class="w-4 h-4 text-[#0EA5E9]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Sponsoring & Fundraiser Controls -->
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="sponsoring-btn" type="button" class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#EA580C] hover:from-amber-400 hover:to-orange-500 text-slate-950 font-heading font-bold text-xs sm:text-sm shadow-sm transition-all cursor-pointer">
+                Sponsoring
+              </button>
+
+              <button id="fundraiser-btn" type="button" class="px-5 py-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0284C7] border border-sky-200 font-heading font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+                Fundraiser
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Transparent Status Box for Sponsoring / Fundraiser Destinations -->
+          <div id="support-destination-notice" role="status" aria-live="polite" class="hidden mt-5 rounded-2xl bg-amber-50 border border-amber-300 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p id="support-destination-text" class="text-xs sm:text-sm text-slate-800 font-medium"></p>
+            <a href="contact.html" class="text-xs font-bold text-[#0284C7] hover:underline shrink-0">
+              Go to Contact &amp; Outreach &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. "GET ON THE LIST" SUBSCRIPTION SECTION
+         ===================================================================== -->
+    <section id="support-mission" class="py-20 lg:py-24 bg-[#F8FAFC]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-br from-[#0B192C] via-[#0F233C] to-[#0B192C] border border-slate-800 p-8 sm:p-12 lg:p-14 shadow-2xl relative overflow-hidden">
+          <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#0EA5E9]/15 blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+            <!-- Left Copy -->
+            <div class="lg:col-span-5 text-white">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-400 text-xs font-bold uppercase tracking-wider mb-4">
+                Stay Updated
+              </span>
+              <h2 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight">
+                Get on the List
+              </h2>
+              <p class="mt-3 text-base sm:text-lg text-slate-300 leading-relaxed">
+                Sign up to receive the first word when we go live.
+              </p>
+            </div>
+
+            <!-- Right Subscription Form -->
+            <div class="lg:col-span-7">
+              <form id="newsletter-form" class="bg-white/5 backdrop-blur-sm border border-slate-700/80 rounded-2xl p-6 sm:p-8 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="sub-first-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                      First Name
+                    </label>
+                    <input
+                      type="text"
+                      id="sub-first-name"
+                      name="firstName"
+                      required
+                      placeholder="First Name"
+                      class="w-full px-4 py-3 rounded-xl bg-[#0B192C] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent"
+                    >
+                  </div>
+                  <div>
+                    <label for="sub-last-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                      Last Name
+                    </label>
+                    <input
+                      type="text"
+                      id="sub-last-name"
+                      name="lastName"
+                      required
+                      placeholder="Last Name"
+                      class="w-full px-4 py-3 rounded-xl bg-[#0B192C] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent"
+                    >
+                  </div>
+                </div>
+
+                <div>
+                  <label for="sub-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    id="sub-email"
+                    name="email"
+                    required
+                    placeholder="you@example.com"
+                    class="w-full px-4 py-3 rounded-xl bg-[#0B192C] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent"
+                  >
+                </div>
+
+                <div class="pt-2">
+                  <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-heading font-bold text-sm sm:text-base shadow-lg shadow-sky-500/20 transition-all cursor-pointer">
+                    Subscribe
+                  </button>
+                </div>
+
+                <!-- Exact Confirmation Message -->
+                <div id="newsletter-confirmation" role="status" aria-live="polite" class="hidden rounded-xl bg-emerald-500/15 border border-emerald-400/40 px-4 py-3 text-sm font-semibold text-emerald-300">
+                  Thanks for submitting!
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       8. FULL WAVEGRID FOOTER
+       ===================================================================== -->
+  <footer id="contact-footer" class="bg-[#0B192C] text-slate-300 border-t border-slate-800 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+
+        <!-- Column 1: WaveGrid / AERIS Branding & Socials -->
+        <div class="lg:col-span-4">
+          <a href="index.html" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] flex items-center justify-center text-white">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 5-3 5 0" />
+                <path d="M2 17c2.5-3 5-3 7.5 0s5 3 7.5 0 5-3 5 0" />
+                <path d="M12 3v4M8 5h8" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-heading font-extrabold text-xl tracking-tight text-white block leading-none">
+                WAVE<span class="text-[#0EA5E9]">GRID</span>
+              </span>
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-amber-400">
+                AERIS Flood Emergency Device
+              </span>
+            </div>
+          </a>
+
+          <p class="mt-4 text-sm text-slate-400 leading-relaxed max-w-sm">
+            WaveGrid is a student-led engineering initiative focused on developing innovative solutions for flooding, disaster response, and emergency accessibility.
+          </p>
+
+          <div class="mt-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-3">Contact &amp; Outreach Channels</span>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a href="contact.html" class="px-3.5 py-2 rounded-xl bg-[#0F233C] hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-white transition-colors">
+                Our Instagram
+              </a>
+              <a href="contact.html" class="px-3.5 py-2 rounded-xl bg-[#0F233C] hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-white transition-colors">
+                Our Facebook Channel
+              </a>
+              <a href="contact.html" class="px-3.5 py-2 rounded-xl bg-[#0F233C] hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-white transition-colors">
+                Our TikTok Channel
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Navigation -->
+        <div class="lg:col-span-3">
+          <h3 class="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">Navigation</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="index.html" class="hover:text-[#0EA5E9] transition-colors">Home</a></li>
+            <li><a href="about.html" class="hover:text-[#0EA5E9] transition-colors">About Us</a></li>
+            <li><a href="overview.html" class="hover:text-[#0EA5E9] transition-colors">Overview</a></li>
+            <li><a href="pavement.html" class="text-[#0EA5E9] font-semibold">Pavement System Design</a></li>
+            <li><a href="contact.html" class="hover:text-[#0EA5E9] transition-colors">Contact &amp; Outreach</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Support & Links -->
+        <div class="lg:col-span-2">
+          <h3 class="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">Project Links</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="overview.html" class="hover:text-[#0EA5E9] transition-colors">Previous Project</a></li>
+            <li><a href="contact.html" class="hover:text-[#0EA5E9] transition-colors">Next Project</a></li>
+            <li><a href="#project-nav-support" class="text-amber-400 hover:text-amber-300 font-semibold transition-colors">Sponsoring</a></li>
+            <li><a href="#project-nav-support" class="hover:text-[#0EA5E9] transition-colors">Fundraiser</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Exact Contact Details -->
+        <div class="lg:col-span-3">
+          <h3 class="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">Contact Information</h3>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#0EA5E9] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <a href="tel:8036508841" class="hover:text-white transition-colors">803-650-8841</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#0EA5E9] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <a href="mailto:mfrps.globalinitiative@gmail.com" class="hover:text-white break-all transition-colors">mfrps.globalinitiative@gmail.com</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#0EA5E9] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>215 N Highway 21 BYP, Munn Rd E, Fort Mill, SC 29715</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Legal & Policy Links -->
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+        <p>&copy; <span id="current-year"></span> WaveGrid &amp; AERIS. All rights reserved.</p>
+        <div class="flex items-center space-x-6">
+          <a href="#contact-footer" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#contact-footer" class="hover:text-white transition-colors">Accessibility Statement</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       VANILLA JAVASCRIPT: MOBILE MENU, MEDIA PREVIEW, SUPPORT & NEWSLETTER
+       ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        // 1. Dynamic Copyright Year
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
+        }
+
+        // 2. Responsive Mobile Navigation Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        const toggleMenu = (forceClose = false) => {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          const shouldOpen = forceClose ? false : !isOpen;
+
+          mobileMenu.classList.toggle('hidden', !shouldOpen);
+          iconOpen.classList.toggle('hidden', shouldOpen);
+          iconClose.classList.toggle('hidden', !shouldOpen);
+          menuBtn.setAttribute('aria-expanded', String(shouldOpen));
+        };
+
+        if (menuBtn && mobileMenu) {
+          menuBtn.addEventListener('click', () => toggleMenu());
+          mobileLinks.forEach(link => {
+            link.addEventListener('click', () => toggleMenu(true));
+          });
+        }
+
+        // 3. Model Frame Inspector Banner
+        const inspectButtons = document.querySelectorAll('.inspect-btn');
+        const frameBanner = document.getElementById('frame-inspector-banner');
+        const inspectorTitle = document.getElementById('inspector-title');
+        const inspectorNote = document.getElementById('inspector-note');
+        const closeInspectorBtn = document.getElementById('close-inspector-btn');
+
+        inspectButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!frameBanner || !inspectorTitle || !inspectorNote) return;
+            inspectorTitle.textContent = btn.getAttribute('data-inspect-title') || '';
+            inspectorNote.textContent = btn.getAttribute('data-inspect-note') || '';
+            frameBanner.classList.remove('hidden');
+          });
+        });
+
+        if (closeInspectorBtn && frameBanner) {
+          closeInspectorBtn.addEventListener('click', () => {
+            frameBanner.classList.add('hidden');
+          });
+        }
+
+        // 4. Model Demonstration Video Preview Toggle
+        const videoBtn = document.getElementById('video-preview-btn');
+        const playIcon = document.getElementById('video-play-icon');
+        const pauseIcon = document.getElementById('video-pause-icon');
+        const videoStatusPill = document.getElementById('video-status-pill');
+        const videoStageLabel = document.getElementById('video-stage-label');
+        const videoStageSub = document.getElementById('video-stage-sub');
+
+        let isPreviewPlaying = false;
+        let videoStepInterval = null;
+
+        if (videoBtn) {
+          videoBtn.addEventListener('click', () => {
+            isPreviewPlaying = !isPreviewPlaying;
+            playIcon.classList.toggle('hidden', isPreviewPlaying);
+            pauseIcon.classList.toggle('hidden', !isPreviewPlaying);
+
+            if (isPreviewPlaying) {
+              const sequence = [
+                'Stage 1/3: Underground storage & water-detection activation',
+                'Stage 2/3: Vault lid opens & air pumps inflate surface raft',
+                'Stage 3/3: Ground cable tether holds raft steady for rescue'
+              ];
+              let idx = 0;
+              videoStatusPill.textContent = 'PREVIEW PLAYING';
+              videoStatusPill.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300';
+              videoStageLabel.textContent = sequence[0];
+              videoStageSub.textContent = 'Final model videos are integrated from the project media gallery.';
+
+              videoStepInterval = setInterval(() => {
+                idx = (idx + 1) % sequence.length;
+                videoStageLabel.textContent = sequence[idx];
+              }, 2200);
+            } else {
+              if (videoStepInterval) clearInterval(videoStepInterval);
+              videoStatusPill.textContent = 'PREVIEW READY';
+              videoStatusPill.className = 'px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300';
+              videoStageLabel.textContent = 'AERIS Pavement System Model Walkthrough';
+              videoStageSub.textContent = 'Select play to preview the demonstration sequence. Final model videos are integrated from the project media gallery.';
+            }
+          });
+        }
+
+        // 5. Sponsoring & Fundraiser Destination Notice Handler
+        const sponsoringBtn = document.getElementById('sponsoring-btn');
+        const fundraiserBtn = document.getElementById('fundraiser-btn');
+        const supportNotice = document.getElementById('support-destination-notice');
+        const supportNoticeText = document.getElementById('support-destination-text');
+
+        const showSupportNotice = (label) => {
+          if (!supportNotice || !supportNoticeText) return;
+          supportNoticeText.textContent = `${label}: External payment and sponsorship destinations are not invented or configured here yet. Please reach out via Contact & Outreach or email mfrps.globalinitiative@gmail.com to connect with WaveGrid.`;
+          supportNotice.classList.remove('hidden');
+        };
+
+        if (sponsoringBtn) {
+          sponsoringBtn.addEventListener('click', () => showSupportNotice('Sponsoring'));
+        }
+        if (fundraiserBtn) {
+          fundraiserBtn.addEventListener('click', () => showSupportNotice('Fundraiser'));
+        }
+
+        // 6. "Get on the List" Newsletter Subscription Handler
+        const newsletterForm = document.getElementById('newsletter-form');
+        const confirmationBox = document.getElementById('newsletter-confirmation');
+
+        if (newsletterForm && confirmationBox) {
+          newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            confirmationBox.textContent = 'Thanks for submitting!';
+            confirmationBox.classList.remove('hidden');
+            newsletterForm.reset();
+          });
+        }
+      } catch (err) {
+        console.error('WaveGrid Pavement System Design script error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
